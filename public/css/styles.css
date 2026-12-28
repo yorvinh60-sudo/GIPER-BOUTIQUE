@@ -1,0 +1,215 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #EAE5E2;
+  color: #1F1F1F;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+/* Ocultar scrollbar en carriles horizontales */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL CON CONTAINER QUERIES + MODO CELULAR
+   ========================================================= */
+.app-shell {
+  container-type: inline-size;
+  container-name: app;
+  transition: max-width 0.3s ease, box-shadow 0.3s ease, border-radius 0.3s ease;
+  overflow-x: hidden;
+}
+
+body.mobile-mode .app-shell {
+  max-width: 390px;
+  margin: 14px auto 28px auto;
+  border-radius: 34px;
+  box-shadow: 0 25px 60px -15px rgba(31, 31, 31, 0.28), 0 0 0 8px #1F1F1F;
+  min-height: 844px;
+  position: relative;
+}
+
+body.desktop-mode .app-shell {
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Botones táctiles cómodos (>= 44px) */
+.touch-btn {
+  min-height: 44px;
+}
+
+/* =========================================================
+   GRILLAS RESPONSIVAS (ESCRITORIO POR DEFECTO)
+   ========================================================= */
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.form-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.admin-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.barcode-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.barcode-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* =========================================================
+   REGLAS ESTRICTAS PARA CELULAR (390px), CONTAINER QUERIES
+   Y PANTALLAS MÓVILES REALES (<= 768px)
+   ========================================================= */
+body.mobile-mode .catalog-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+body.mobile-mode .hero-grid,
+body.mobile-mode .trust-grid,
+body.mobile-mode .form-grid-2,
+body.mobile-mode .admin-cat-grid,
+body.mobile-mode .barcode-layout,
+body.mobile-mode .barcode-cards-grid {
+  grid-template-columns: 1fr !important;
+}
+body.mobile-mode .desktop-only {
+  display: none !important;
+}
+body.mobile-mode .mobile-only {
+  display: block !important;
+}
+body.mobile-mode .mobile-bottom-nav {
+  display: flex !important;
+  position: sticky;
+  bottom: 0;
+}
+body.mobile-mode .hang-tag {
+  max-width: 100%;
+}
+body.mobile-mode #tag-barcode-svg {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+}
+
+@container app (max-width: 768px) {
+  .hero-grid,
+  .trust-grid,
+  .form-grid-2,
+  .admin-cat-grid,
+  .barcode-layout,
+  .barcode-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-grid,
+  .trust-grid,
+  .form-grid-2,
+  .admin-cat-grid,
+  .barcode-layout,
+  .barcode-cards-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #tag-barcode-svg {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+  }
+}
+
+/* Animaciones suaves */
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.animate-slide-up {
+  animation: slideUp 0.22s ease-out forwards;
+}
+
+/* Etiqueta Colgante (Hang Tag) */
+.hang-tag {
+  background: #FFFFFF;
+  border: 1.5px solid #E8B4B8;
+  border-radius: 18px;
+  position: relative;
+  box-shadow: 0 8px 24px rgba(31, 31, 31, 0.06);
+}
+.hang-tag-hole {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #FAF8F6;
+  border: 2px solid #D8B4B8;
+  margin: 0 auto 8px auto;
+}
+
+/* =========================================================
+   ESTILOS DE IMPRESIÓN (@media print)
+   ========================================================= */
+#print-sheet-area {
+  display: none;
+}
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #print-sheet-area,
+  #print-sheet-area * {
+    visibility: visible !important;
+  }
+  #print-sheet-area {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    position: absolute;
+    inset: 0;
+    padding: 12px;
+    background: #FFFFFF !important;
+  }
+  .print-tag-item {
+    border: 1px dashed #888 !important;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #FFFFFF !important;
+  }
+}
